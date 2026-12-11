@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySpace | Student Productivity Hub</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f0ff;
+  color: #211c29;
+  padding-bottom: 35px;
+}
+
+header {
+  background: #211c29;
+  color: white;
+  padding: 25px 20px;
+  border-radius: 0 0 25px 25px;
+}
+
+header h1 {
+  color: #d7c2ff;
+  font-size: 28px;
+}
+
+header p {
+  margin-top: 8px;
+  color: #eee7fa;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #211c2910;
+}
+
+h2 {
+  margin-bottom: 15px;
+  color: #35264c;
+}
+
+input, button {
+  font-size: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #d9c9f5;
+}
+
+input {
+  width: 100%;
+  margin-bottom: 10px;
+  background: #faf8ff;
+}
+
+button {
+  background: #a98adb;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:active {
+  opacity: 0.8;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee8f7;
+}
+
+.task span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.task.done span {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.delete {
+  background: #29232f;
+  padding: 8px 12px;
+}
+
+#timer {
+  font-size: 55px;
+  font-weight: bold;
+  text-align: center;
+  margin: 20px 0;
+  color: #8e6bc5;
+}
+
+.timer-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.timer-buttons button {
+  min-width: 85px;
+}
+
+#progress {
+  background: #eee8f7;
+  height: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+#bar {
+  background: #a98adb;
+  width: 0%;
+  height: 100%;
+  transition: width .3s;
+}
+
+.reminder-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee8f7;
+}
+
+footer {
+  text-align: center;
+  color: #766a83;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>💜 StudySpace</h1>
+  <p>Plan your day. Focus on your goals.</p>
+</header>
+
+<main>
+
+<section class="card">
+  <h2>☀️ Welcome, Student!</h2>
+  <p>Make today productive, one task at a time.</p>
+</section>
+
+<section class="card">
+  <h2>📝 My To-Do List</h2>
+  <input id="taskInput" placeholder="Enter your task...">
+  <button onclick="addTask()">+ Add Task</button>
+  <div id="taskList"></div>
+  <p style="margin-top:15px">
+    Completed: <strong id="completed">0</strong> /
+    <strong id="total">0</strong>
+  </p>
+  <div id="progress"><div id="bar"></div></div>
+</section>
+
+<section class="card">
+  <h2>⏱️ Pomodoro Timer</h2>
+  <p style="text-align:center">Focus for 25 minutes!</p>
+  <div id="timer">25:00</div>
+  <div class="timer-buttons">
+    <button onclick="startTimer()">Start</button>
+    <button onclick="pauseTimer()">Pause</button>
+    <button onclick="resetTimer()">Reset</button>
+  </div>
+  <p id="timerStatus" style="text-align:center;margin-top:15px">
+    Ready to focus?
+  </p>
+</section>
+
+<section class="card">
+  <h2>🔔 My Reminders</h2>
+  <input id="reminderInput" placeholder="Reminder title...">
+  <input id="reminderTime" type="datetime-local">
+  <button onclick="addReminder()">+ Add Reminder</button>
+  <div id="reminderList"></div>
+  <p style="font-size:12px;color:#766a83;margin-top:12px">
+    Keep this page open to receive reminder alerts.
+  </p>
+</section>
+
+<section class="card">
+  <h2>🌷 Daily Motivation</h2>
+  <p>Small progress is still progress. Keep going!</p>
+</section>
+
+</main>
+
+<footer>
+  Made with 💜 for students | StudySpace
+</footer>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+let reminders = JSON.parse(localStorage.getItem("reminders") || "[]");
+
+function saveTasks() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function saveReminders() {
+  localStorage.setItem("reminders", JSON.stringify(reminders));
+}
+
+function renderTasks() {
+  const list = document.getElementById("taskList");
+  list.innerHTML = "";
+
+  tasks.forEach((task, index) => {
+    const item = document.createElement("div");
+    item.className = "task" + (task.done ? " done" : "");
+
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = task.done;
+    check.style.width = "20px";
+    check.style.margin = "0";
+    check.onchange = () => {
+      tasks[index].done = check.checked;
+      saveTasks();
+      renderTasks();
+    };
+
+    const name = document.createElement("span");
+    name.textContent = task.name;
+
+    const del = document.createElement("button");
+    del.textContent = "Delete";
+    del.className = "delete";
+    del.onclick = () => {
+      tasks.splice(index, 1);
+      saveTasks();
+      renderTasks();
+    };
+
+    item.append(check, name, del);
+    list.appendChild(item);
+  });
+
+  const completed = tasks.filter(t => t.done).length;
+  document.getElementById("completed").textContent = completed;
+  document.getElementById("total").textContent = tasks.length;
+
+  document.getElementById("bar").style.width =
+    (tasks.length ? completed / tasks.length * 100 : 0) + "%";
+}
+
+function addTask() {
+  const input = document.getElementById("taskInput");
+  const name = input.value.trim();
+
+  if (!name) {
+    alert("Please enter a task!");
+    return;
+  }
+
+  tasks.push({ name, done: false });
+  input.value = "";
+  saveTasks();
+  renderTasks();
+}
+
+let seconds = 25 * 60;
+let timerInterval = null;
+
+function showTimer() {
+  const minutes = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+
+  document.getElementById("timer").textContent =
+    String(minutes).padStart(2, "0") + ":" +
+    String(secs).padStart(2, "0");
+}
+
+function startTimer() {
+  if (timerInterval) return;
+
+  document.getElementById("timerStatus").textContent = "Stay focused! 💜";
+
+  timerInterval = setInterval(() => {
+    if (seconds > 0) {
+      seconds--;
+      showTimer();
+    } else {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById("timerStatus").textContent =
+        "Session complete! Time for a break 🎉";
+      alert("Great work! Your focus session is complete.");
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  document.getElementById("timerStatus").textContent = "Timer paused.";
+}
+
+function resetTimer() {
+  pauseTimer();
+  seconds = 25 * 60;
+  showTimer();
+  document.getElementById("timerStatus").textContent =
+    "Ready to focus?";
+}
+
+function renderReminders() {
+  const list = document.getElementById("reminderList");
+  list.innerHTML = "";
+
+  reminders.forEach((reminder, index) => {
+    const item = document.createElement("div");
+    item.className = "reminder-item";
+
+    const title = document.createElement("strong");
+    title.textContent = "🔔 " + reminder.title;
+
+    const date = document.createElement("p");
+    date.textContent = new Date(reminder.time).toLocaleString();
+
+    const del = document.createElement("button");
+    del.textContent = "Delete";
+    del.className = "delete";
+    del.style.marginTop = "8px";
+    del.onclick = () => {
+      reminders.splice(index, 1);
+      saveReminders();
+      renderReminders();
+    };
+
+    item.append(title, date, del);
+    list.appendChild(item);
+  });
+}
+
+function addReminder() {
+  const title = document.getElementById("reminderInput").value.trim();
+  const time = document.getElementById("reminderTime").value;
+
+  if (!title || !time) {
+    alert("Enter a reminder and date!");
+    return;
+  }
+
+  if (new Date(time).getTime() <= Date.now()) {
+    alert("Please choose a future date and time.");
+    return;
+  }
+
+  reminders.push({
+    title,
+    time,
+    notified: false
+  });
+
+  document.getElementById("reminderInput").value = "";
+  document.getElementById("reminderTime").value = "";
+
+  saveReminders();
+  renderReminders();
+}
+
+function checkReminders() {
+  let changed = false;
+
+  reminders.forEach(reminder => {
+    if (!reminder.notified &&
+        new Date(reminder.time).getTime() <= Date.now()) {
+
+      alert("StudySpace Reminder: " + reminder.title);
+      reminder.notified = true;
+      changed = true;
+    }
+  });
+
+  if (changed) saveReminders();
+}
+
+setInterval(checkReminders, 10000);
+
+renderTasks();
+renderReminders();
+showTimer();
+</script>
+
+</body>
+</html>
