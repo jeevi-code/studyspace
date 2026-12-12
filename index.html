@@ -342,6 +342,8 @@ function playSoftPhrase(){
     bell.start(start+0.12);bell.stop(start+2.3);
   });
 }
+
+   }
 async function toggleMusic(){
   if(musicOn){stopMusic();return;}
   const ctx=getAudio();if(!ctx)return;
@@ -354,7 +356,8 @@ async function toggleMusic(){
   $("musicStatus").textContent="Playing · Warm Moonlight Melody ♡";
   playSoftPhrase();
   musicLoop=setInterval(playSoftPhrase,8000);
-}function stopMusic(){
+}
+function stopMusic(){
   musicOn=false;
   if(musicLoop)clearInterval(musicLoop);
   musicLoop=null;
