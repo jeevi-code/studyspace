@@ -1,411 +1,132 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StudySpace | Student Productivity Hub</title>
-
+<meta name="theme-color" content="#17102d">
+<title>StudySpace 2.0 | Dreamy Lavender</title>
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f0ff;
-  color: #211c29;
-  padding-bottom: 35px;
-}
-
-header {
-  background: #211c29;
-  color: white;
-  padding: 25px 20px;
-  border-radius: 0 0 25px 25px;
-}
-
-header h1 {
-  color: #d7c2ff;
-  font-size: 28px;
-}
-
-header p {
-  margin-top: 8px;
-  color: #eee7fa;
-}
-
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 20px;
-}
-
-.card {
-  background: white;
-  padding: 20px;
-  margin: 18px 0;
-  border-radius: 18px;
-  box-shadow: 0 4px 15px #211c2910;
-}
-
-h2 {
-  margin-bottom: 15px;
-  color: #35264c;
-}
-
-input, button {
-  font-size: 15px;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #d9c9f5;
-}
-
-input {
-  width: 100%;
-  margin-bottom: 10px;
-  background: #faf8ff;
-}
-
-button {
-  background: #a98adb;
-  color: white;
-  border: none;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-button:active {
-  opacity: 0.8;
-}
-
-.task {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid #eee8f7;
-}
-
-.task span {
-  flex: 1;
-  overflow-wrap: anywhere;
-}
-
-.task.done span {
-  text-decoration: line-through;
-  opacity: 0.5;
-}
-
-.delete {
-  background: #29232f;
-  padding: 8px 12px;
-}
-
-#timer {
-  font-size: 55px;
-  font-weight: bold;
-  text-align: center;
-  margin: 20px 0;
-  color: #8e6bc5;
-}
-
-.timer-buttons {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.timer-buttons button {
-  min-width: 85px;
-}
-
-#progress {
-  background: #eee8f7;
-  height: 12px;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 12px;
-}
-
-#bar {
-  background: #a98adb;
-  width: 0%;
-  height: 100%;
-  transition: width .3s;
-}
-
-.reminder-item {
-  padding: 12px 0;
-  border-bottom: 1px solid #eee8f7;
-}
-
-footer {
-  text-align: center;
-  color: #766a83;
-  padding: 20px;
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--bg:#100b20;--panel:rgba(44,30,75,.78);--panel2:rgba(75,49,113,.55);--line:rgba(220,196,255,.17);--lav:#d8baff;--violet:#a879f5;--text:#f8f1ff;--muted:#c4b4d9;--pink:#f2c8ef;--shadow:0 18px 55px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 80% 8%,#49306e 0,transparent 34%),radial-gradient(ellipse at 12% 80%,#34204f 0,transparent 35%),linear-gradient(135deg,#100b20,#1b1030 55%,#100b20);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(2px 2px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#fff,transparent),radial-gradient(2px 2px at 70% 30%,#e4c9ff,transparent),radial-gradient(1px 1px at 90% 80%,#fff,transparent),radial-gradient(1px 1px at 55% 12%,#fff,transparent);background-size:240px 220px}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer;border:0;color:white;background:linear-gradient(135deg,#a879f5,#7650bd);padding:11px 16px;border-radius:13px;font-weight:700;box-shadow:0 7px 18px #09051555;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.1)}button.secondary{background:#ffffff12;border:1px solid var(--line);box-shadow:none}button.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--lav)}input,select{background:#160f28;color:var(--text);border:1px solid #b99be744;border-radius:12px;padding:12px;outline:none;min-width:0}input::placeholder{color:#a999bd}input:focus,select:focus{border-color:var(--lav);box-shadow:0 0 0 3px #bd9bff20}
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1450px;margin:auto;min-height:100vh;position:relative}
+.sidebar{padding:28px 18px;border-right:1px solid var(--line);background:#100b20a8;backdrop-filter:blur(18px);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}
+.brand{font-family:'Playfair Display',serif;font-size:25px;color:#f0ddff;margin:4px 8px 5px}.tag{font-size:11px;letter-spacing:2px;color:#bba6d8;margin:0 8px 28px}.nav a{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:14px;color:#d8c8ed;margin:4px 0;font-size:14px}.nav a:hover,.nav a.active{background:linear-gradient(90deg,#a879f555,#a879f510);box-shadow:inset 3px 0 #c9a5ff;color:white}.side-note{margin-top:auto;border:1px solid var(--line);border-radius:18px;padding:16px;color:#d9c5f5;font-family:'Playfair Display',serif;line-height:1.6;background:#8d63c51a}
+main{padding:28px clamp(16px,3vw,42px) 60px;min-width:0}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin-bottom:22px}.pill{border:1px solid var(--line);background:#ffffff0b;border-radius:30px;padding:9px 14px}
+.hero{position:relative;padding:30px 30px 26px;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:linear-gradient(110deg,#4c2b70cc,#211638dd 65%,#3d255bcc);box-shadow:var(--shadow);margin-bottom:20px}.hero:after{content:"☾";position:absolute;right:7%;top:-30px;font-size:150px;color:#e9d5ff22}.hero h1{font:700 clamp(28px,4vw,43px) 'Playfair Display',serif;margin:0 0 8px}.hero p{color:#d8c7ec;margin:0}.sparkle{color:#f0d5ff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.stat,.card{background:linear-gradient(145deg,#392657d9,#211633e8);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}.stat{padding:17px 19px}.stat small{color:var(--muted)}.stat strong{display:block;font:700 27px 'Playfair Display',serif;margin-top:7px}.stat .tiny{font-size:12px;color:#c9b3e8;margin-top:4px}
+.grid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(280px,1.15fr);gap:18px;align-items:start}.card{padding:20px;margin-bottom:18px}.card h2{font:600 20px 'Playfair Display',serif;margin:0 0 15px}.sub{font-size:12px;color:var(--muted);margin-top:-8px;margin-bottom:16px}
+.timer-card{text-align:center;background:radial-gradient(circle at 50% 44%,#9664ce33,transparent 45%),linear-gradient(145deg,#392657e8,#1b142d)}.mode-row{display:flex;justify-content:center;gap:8px;margin-bottom:12px}.mode-row button{padding:8px 13px;font-size:12px}.mode-row button.selected{background:linear-gradient(135deg,#c49aff,#8053c4);color:#1b1030}.timer-ring{width:min(260px,72vw);height:min(260px,72vw);margin:10px auto 17px;border-radius:50%;display:grid;place-content:center;position:relative;background:conic-gradient(#d7b4ff var(--progress,0%),#ffffff18 0);box-shadow:0 0 38px #b17af655,inset 0 0 20px #d8baff18}.timer-ring:before{content:"";position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle,#382052,#1a122b 72%);border:1px solid #dfc5ff33}.timer-inner{position:relative;z-index:1}.time{font:700 clamp(42px,7vw,58px) 'Playfair Display',serif;letter-spacing:2px}.timer-label{color:#d8c5f2;font-size:13px;margin-top:2px}.controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.status{font-size:13px;color:#d9c5f5;margin:14px 0 0;min-height:18px}
+.add-row{display:flex;gap:8px}.add-row input{flex:1;width:100%}.task-list,.reminder-list{margin-top:12px}.task{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #ffffff12}.task input{accent-color:#b88af6;width:18px;height:18px}.task span{flex:1;overflow-wrap:anywhere}.task.done span{text-decoration:line-through;color:#a999bd}.task small{display:block;color:#ad9bc3;font-size:11px;margin-top:3px}.del{padding:7px 10px;background:#ffffff12;border:1px solid var(--line);box-shadow:none;font-size:12px}.progress-track{height:9px;background:#ffffff17;border-radius:20px;overflow:hidden;margin:12px 0}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#9b72e9,#f0c4ed);border-radius:20px;transition:.3s}.muted{color:var(--muted);font-size:13px}
+.music{display:flex;gap:14px;align-items:center}.album{width:62px;height:62px;flex:0 0 62px;border-radius:18px;background:radial-gradient(circle at 65% 30%,#f5d9ff,#a77be1 35%,#43306d 70%);display:grid;place-items:center;font-size:28px;box-shadow:0 0 25px #bd91ef55}.music-info{flex:1}.music-info strong{display:block}.music-info small{color:var(--muted)}.music-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}.music-controls button{padding:9px 13px}.volume{width:100%;accent-color:#c69bff}
+.reminder{padding:12px 0;border-bottom:1px solid #ffffff12;display:flex;justify-content:space-between;gap:10px;align-items:center}.reminder small{display:block;color:var(--muted);margin-top:4px}.goal-row{display:flex;gap:10px;align-items:center}.goal-row input{width:90px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick a{padding:13px;border-radius:14px;background:#ffffff0c;border:1px solid var(--line);text-align:center;color:#e6d6f8;font-size:13px}
+.quote{text-align:center;font:italic 18px 'Playfair Display',serif;color:#e7d4ff;padding:18px 8px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-title h2{margin-bottom:12px}
+footer{text-align:center;color:#9c8aaf;font-size:12px;padding:20px}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:14px 14px 10px;border-right:0;border-bottom:1px solid var(--line)}.brand{font-size:22px}.tag{margin-bottom:10px}.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:5px}.nav a{white-space:nowrap;padding:9px 12px;margin:0}.side-note{display:none}main{padding-top:18px}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.hero{padding:23px 20px}.card{padding:17px}.topline{align-items:flex-start}.add-row{flex-wrap:wrap}.add-row input{flex-basis:100%}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <h1>💜 StudySpace</h1>
-  <p>Plan your day. Focus on your goals.</p>
-</header>
-
-<main>
-
-<section class="card">
-  <h2>☀️ Welcome, Student!</h2>
-  <p>Make today productive, one task at a time.</p>
-</section>
-
-<section class="card">
-  <h2>📝 My To-Do List</h2>
-  <input id="taskInput" placeholder="Enter your task...">
-  <button onclick="addTask()">+ Add Task</button>
-  <div id="taskList"></div>
-  <p style="margin-top:15px">
-    Completed: <strong id="completed">0</strong> /
-    <strong id="total">0</strong>
-  </p>
-  <div id="progress"><div id="bar"></div></div>
-</section>
-
-<section class="card">
-  <h2>⏱️ Pomodoro Timer</h2>
-  <p style="text-align:center">Focus for 25 minutes!</p>
-  <div id="timer">25:00</div>
-  <div class="timer-buttons">
-    <button onclick="startTimer()">Start</button>
-    <button onclick="pauseTimer()">Pause</button>
-    <button onclick="resetTimer()">Reset</button>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand">✧ StudySpace ♡</div><div class="tag">STUDY SMART · DREAM BIG</div>
+  <nav class="nav">
+    <a class="active" href="#home">☾ Home</a><a href="#tasks">☷ To-Do List</a><a href="#pomodoro">◷ Pomodoro</a><a href="#music">♫ Study Music</a><a href="#reminders">♧ Reminders</a><a href="#subjects">✿ Subjects</a><a href="#progress">✧ Progress</a>
+  </nav>
+  <div class="side-note">“One small step today,<br>one brighter tomorrow.”<br><span class="sparkle">✦ ♡ ✦</span></div>
+</aside>
+<main id="home">
+  <div class="topline"><span>✦ Your little corner to focus and grow</span><span class="pill" id="today"></span></div>
+  <section class="hero"><h1>Welcome back, Jeevitha! <span class="sparkle">✧</span></h1><p>Let the stars guide your study session. You’ve got this! 💜</p></section>
+  <section class="stats" id="progress">
+    <div class="stat"><small>✦ Tasks completed</small><strong id="statTasks">0 / 0</strong><div class="tiny">Little wins add up</div></div>
+    <div class="stat"><small>◷ Focus sessions today</small><strong id="statSessions">0</strong><div class="tiny">Keep your rhythm</div></div>
+    <div class="stat"><small>☾ Daily goal</small><strong id="goalStat">0 / 3</strong><div class="tiny">Focus sessions</div></div>
+  </section>
+  <div class="grid">
+    <div>
+      <section class="card timer-card" id="pomodoro">
+        <h2>✧ Pomodoro Timer</h2><p class="sub">A little focus, a little rest.</p>
+        <div class="mode-row"><button class="selected" id="focusMode" onclick="setMode('focus')">Focus · 25 min</button><button class="secondary" id="breakMode" onclick="setMode('break')">Break · 5 min</button></div>
+        <div class="timer-ring" id="timerRing"><div class="timer-inner"><div class="time" id="timer">25:00</div><div class="timer-label" id="timerLabel">FOCUS TIME</div></div></div>
+        <div class="controls"><button id="startBtn" onclick="startTimer()">▶ Start</button><button class="secondary" onclick="pauseTimer()">Ⅱ Pause</button><button class="secondary" onclick="resetTimer()">↻ Reset</button></div>
+        <p class="status" id="timerStatus">Ready when you are ✨</p>
+      </section>
+      <section class="card" id="music">
+        <h2>♫ Dreamy Study Music</h2><p class="sub">A gentle original ambient soundscape made by your browser.</p>
+        <div class="music"><div class="album">☾</div><div class="music-info"><strong>Moonlight & Lavender</strong><small id="musicStatus">Soft ambient tones · paused</small></div></div>
+        <div class="music-controls"><button id="musicBtn" onclick="toggleMusic()">▶ Play music</button><button class="secondary" onclick="stopMusic()">■ Stop</button></div>
+        <label class="muted" for="volume">Volume</label><input class="volume" id="volume" type="range" min="0" max="0.25" step="0.005" value="0.07" oninput="setVolume(this.value)">
+        <p class="muted">Tip: start music after tapping Play. You can keep it off whenever you prefer silence.</p>
+      </section>
+      <section class="card" id="subjects">
+        <h2>✿ My Subjects</h2><p class="sub">Add subjects to organise your study tasks.</p>
+        <div class="add-row"><input id="subjectInput" placeholder="e.g. Physics, Mathematics"><button onclick="addSubject()">+ Add</button></div>
+        <div id="subjectList" class="task-list"></div>
+      </section>
+    </div>
+    <div>
+      <section class="card" id="tasks">
+        <div class="section-title"><h2>☷ Today’s Tasks</h2><span class="muted" id="taskCount">0 tasks</span></div>
+        <div class="add-row"><input id="taskInput" placeholder="What would you like to study?"><button onclick="addTask()">+ Add task</button></div>
+        <div class="task-list" id="taskList"></div>
+        <div class="progress-track"><div class="progress-fill" id="taskBar"></div></div>
+        <p class="muted" id="taskProgress">Small steps make big progress.</p>
+      </section>
+      <section class="card" id="reminders">
+        <h2>♧ Study Reminders</h2><p class="sub">Choose a time and we’ll check it while this page is open.</p>
+        <input id="reminderInput" placeholder="Reminder title..." style="width:100%;margin-bottom:8px">
+        <input id="reminderTime" type="datetime-local" style="width:100%;margin-bottom:9px">
+        <div class="controls" style="justify-content:flex-start"><button onclick="enableNotifications()">Allow notifications</button><button class="secondary" onclick="addReminder()">+ Add reminder</button></div>
+        <div class="reminder-list" id="reminderList"></div>
+        <p class="muted">Important: reminders are checked only while StudySpace is open. Closing the page stops its timer; background alerts need a separate notification service.</p>
+      </section>
+      <section class="card">
+        <h2>🎯 Daily Focus Goal</h2><div class="goal-row"><span class="muted">Sessions per day</span><input type="number" id="goalInput" min="1" max="20" value="3" onchange="saveGoal()"><button class="secondary" onclick="saveGoal()">Save</button></div>
+        <p class="muted" id="goalMessage" style="margin-top:12px">You can do this, one session at a time.</p>
+      </section>
+      <section class="card"><div class="quote">“You are capable of wonderful things.”<br><span class="sparkle">✧ ♡ ✧</span></div><div class="quick"><a href="#tasks">☷ Plan tasks</a><a href="#pomodoro">◷ Focus now</a><a href="#music">♫ Relax</a><a href="#reminders">♧ Set reminder</a></div></section>
+    </div>
   </div>
-  <p id="timerStatus" style="text-align:center;margin-top:15px">
-    Ready to focus?
-  </p>
-</section>
-
-<section class="card">
-  <h2>🔔 My Reminders</h2>
-  <input id="reminderInput" placeholder="Reminder title...">
-  <input id="reminderTime" type="datetime-local">
-  <button onclick="addReminder()">+ Add Reminder</button>
-  <div id="reminderList"></div>
-  <p style="font-size:12px;color:#766a83;margin-top:12px">
-    Keep this page open to receive reminder alerts.
-  </p>
-</section>
-
-<section class="card">
-  <h2>🌷 Daily Motivation</h2>
-  <p>Small progress is still progress. Keep going!</p>
-</section>
-
+  <footer>Made with 💜 for students · StudySpace 2.0</footer>
 </main>
-
-<footer>
-  Made with 💜 for students | StudySpace
-</footer>
-
+</div>
 <script>
-let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
-let reminders = JSON.parse(localStorage.getItem("reminders") || "[]");
-
-function saveTasks() {
-  localStorage.setItem("tasks", JSON.stringify(tasks));
+const $=id=>document.getElementById(id);
+let tasks=JSON.parse(localStorage.getItem("tasks")||"[]");
+let reminders=JSON.parse(localStorage.getItem("reminders")||"[]");
+let subjects=JSON.parse(localStorage.getItem("studyspaceSubjects")||"[]");
+let goal=Number(localStorage.getItem("studyspaceGoal")||3);
+let sessions=JSON.parse(localStorage.getItem("studyspaceSessions")||"{}");
+let mode="focus",remaining=1500,timerId=null,startedAt=null,audioCtx=null,musicNodes=[],musicOn=false;
+const todayKey=new Date().toLocaleDateString("en-CA");
+$("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"});
+$("goalInput").value=goal;
+function saveTasks(){localStorage.setItem("tasks",JSON.stringify(tasks))}
+function saveReminders(){localStorage.setItem("reminders",JSON.stringify(reminders))}
+function renderTasks(){
+ const list=$("taskList");list.innerHTML="";
+ tasks.forEach((t,i)=>{const row=document.createElement("div");row.className="task"+(t.done?" done":"");
+ const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!t.done;cb.onchange=()=>{tasks[i].done=cb.checked;saveTasks();renderTasks()};
+ const text=document.createElement("span");text.textContent=t.name||"Untitled task";
+ const meta=document.createElement("small");meta.textContent=t.subject||"Personal study";text.appendChild(meta);
+ const del=document.createElement("button");del.className="del";del.textContent="Delete";del.onclick=()=>{tasks.splice(i,1);saveTasks();renderTasks()};
+ row.append(cb,text,del);list.appendChild(row)});
+ const done=tasks.filter(t=>t.done).length,total=tasks.length,pct=total?done/total*100:0;
+ $("statTasks").textContent=done+" / "+total;$("taskCount").textContent=total+" tasks";$("taskProgress").textContent=done+" completed · "+Math.round(pct)+"% done";$("taskBar").style.width=pct+"%";
 }
-
-function saveReminders() {
-  localStorage.setItem("reminders", JSON.stringify(reminders));
-}
-
-function renderTasks() {
-  const list = document.getElementById("taskList");
-  list.innerHTML = "";
-
-  tasks.forEach((task, index) => {
-    const item = document.createElement("div");
-    item.className = "task" + (task.done ? " done" : "");
-
-    const check = document.createElement("input");
-    check.type = "checkbox";
-    check.checked = task.done;
-    check.style.width = "20px";
-    check.style.margin = "0";
-    check.onchange = () => {
-      tasks[index].done = check.checked;
-      saveTasks();
-      renderTasks();
-    };
-
-    const name = document.createElement("span");
-    name.textContent = task.name;
-
-    const del = document.createElement("button");
-    del.textContent = "Delete";
-    del.className = "delete";
-    del.onclick = () => {
-      tasks.splice(index, 1);
-      saveTasks();
-      renderTasks();
-    };
-
-    item.append(check, name, del);
-    list.appendChild(item);
-  });
-
-  const completed = tasks.filter(t => t.done).length;
-  document.getElementById("completed").textContent = completed;
-  document.getElementById("total").textContent = tasks.length;
-
-  document.getElementById("bar").style.width =
-    (tasks.length ? completed / tasks.length * 100 : 0) + "%";
-}
-
-function addTask() {
-  const input = document.getElementById("taskInput");
-  const name = input.value.trim();
-
-  if (!name) {
-    alert("Please enter a task!");
-    return;
-  }
-
-  tasks.push({ name, done: false });
-  input.value = "";
-  saveTasks();
-  renderTasks();
-}
-
-let seconds = 25 * 60;
-let timerInterval = null;
-
-function showTimer() {
-  const minutes = Math.floor(seconds / 60);
-  const secs = seconds % 60;
-
-  document.getElementById("timer").textContent =
-    String(minutes).padStart(2, "0") + ":" +
-    String(secs).padStart(2, "0");
-}
-
-function startTimer() {
-  if (timerInterval) return;
-
-  document.getElementById("timerStatus").textContent = "Stay focused! 💜";
-
-  timerInterval = setInterval(() => {
-    if (seconds > 0) {
-      seconds--;
-      showTimer();
-    } else {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      document.getElementById("timerStatus").textContent =
-        "Session complete! Time for a break 🎉";
-      alert("Great work! Your focus session is complete.");
-    }
-  }, 1000);
-}
-
-function pauseTimer() {
-  clearInterval(timerInterval);
-  timerInterval = null;
-  document.getElementById("timerStatus").textContent = "Timer paused.";
-}
-
-function resetTimer() {
-  pauseTimer();
-  seconds = 25 * 60;
-  showTimer();
-  document.getElementById("timerStatus").textContent =
-    "Ready to focus?";
-}
-
-function renderReminders() {
-  const list = document.getElementById("reminderList");
-  list.innerHTML = "";
-
-  reminders.forEach((reminder, index) => {
-    const item = document.createElement("div");
-    item.className = "reminder-item";
-
-    const title = document.createElement("strong");
-    title.textContent = "🔔 " + reminder.title;
-
-    const date = document.createElement("p");
-    date.textContent = new Date(reminder.time).toLocaleString();
-
-    const del = document.createElement("button");
-    del.textContent = "Delete";
-    del.className = "delete";
-    del.style.marginTop = "8px";
-    del.onclick = () => {
-      reminders.splice(index, 1);
-      saveReminders();
-      renderReminders();
-    };
-
-    item.append(title, date, del);
-    list.appendChild(item);
-  });
-}
-
-function addReminder() {
-  const title = document.getElementById("reminderInput").value.trim();
-  const time = document.getElementById("reminderTime").value;
-
-  if (!title || !time) {
-    alert("Enter a reminder and date!");
-    return;
-  }
-
-  if (new Date(time).getTime() <= Date.now()) {
-    alert("Please choose a future date and time.");
-    return;
-  }
-
-  reminders.push({
-    title,
-    time,
-    notified: false
-  });
-
-  document.getElementById("reminderInput").value = "";
-  document.getElementById("reminderTime").value = "";
-
-  saveReminders();
-  renderReminders();
-}
-
-function checkReminders() {
-  let changed = false;
-
-  reminders.forEach(reminder => {
-    if (!reminder.notified &&
-        new Date(reminder.time).getTime() <= Date.now()) {
-
-      alert("StudySpace Reminder: " + reminder.title);
-      reminder.notified = true;
-      changed = true;
-    }
-  });
-
-  if (changed) saveReminders();
-}
-
-setInterval(checkReminders, 10000);
-
-renderTasks();
-renderReminders();
-showTimer();
-</script>
-
-</body>
-</html>
+function addTask(){const input=$("taskInput"),name=input.value.trim();if(!name){alert("Please enter a task.");return}tasks.push({name,done:false,subject:"Personal study"});input.value="";saveTasks();renderTasks()}
+$("taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")addTask()});
+function renderSubjects(){const list=$("subjectList");list.innerHTML="";subjects.forEach((s,i)=>{const row=document.createElement("div");row.className="task";const label=document.createElement("span");label.textContent="✿ "+s;const del=document.createElement("button");del.className="del";del.textContent="Remove";del.onclick=()=>{subjects.splice(i,1);localStorage.setItem("studyspaceSubjects",JSON.stringify(subjects));renderSubjects()};row.append(label,del);list.append(row)});if(!subjects.length)list.innerHTML='<p class="muted">Your subjects will appear here.</p>'}
+function addSubject(){const input=$("subjectInput"),s=input.value.trim();if(!s)return;if(subjects.some(x=>x.toLowerCase()===s.toLowerCase())){alert("That subject is already listed.");return}subjects.push(s);localStorage.setItem("studyspaceSubjects",JSON.stringify(subjects));input.value="";renderSubjects()}
+function showTimer(){const m=Math.floor(remaining/60),s=remaining%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");const total=mode==="focus"?1500:300;$("timerRing").style.setProperty("--progress",((total-remaining)/total*100)+"%")}
+function setMode(next){pauseTimer();mode=next;remaining=mode==="focus"?1500:300;$("focusMode").className=mode==="focus"?"selected": "secondary";$("breakMode").className=mode==="break"?"selected":"secondary";$("timerLabel").textContent=mode==="focus"?"FOCUS TIME":"BREAK TIME";$("timerStatus").textContent=mode==="focus"?"Ready to focus ✨":"Take a gentle break ☾";showTimer()}
+function startTimer(){if(timerId)return;if(!startedAt)startedAt=Date.now();$("timerStatus").textContent=mode==="focus"?"You’re doing great. Stay focused!":"Rest and recharge.";timerId=setInterval(()=>{remaining=Math.max(0,remaining-1);showTimer();if(remaining===0){pauseTimer();startedAt=null;playAlarm();if(mode==="focus"){sessions[todayKey]=(sessions[todayKey]||0)+1;localStorage.setItem("studyspaceSessions",JSON.stringify(sessions));updateStats();$("timerStatus").textContent="Focus session complete! Time for a break 🎉";if("Notification"in window&&Notification.permission==="granted")new Notification("StudySpace",{body:"Wonderful work! Your focus session is complete."});}else{$("timerStatus").textContent="Break finished. Ready for another focus session? ✨"} }},1000)}
+function pauseTimer(){if(timerId){clearInterval(timerId);timerId=null}$("timerStatus").textContent="Timer paused."}
+function resetTimer(){pauseTimer();startedAt=null;remaining=mode==="focus"?1500:300;showTimer();$("timerStatus").textContent="Ready when you are ✨"}
+function updateStats(){const n=sessions[todayKey]||0;$("statSessions").textContent=n;$("goalStat").textContent=n+" / "+goal;$("goalMessage").textContent=n>=goal?"Daily goal reached! You did it. 💜":(goal-n)+" more focus session"+(goal-n===1?"":"s")+" to reach today’s goal."}
+function saveGoal(){goal=Math.max(1,Math.min(20,Number($("goalInput").value)||3));$("goalInput").value=goal;localStorage.setItem("studyspaceGoal",goal);updateStats()}
+function renderReminders(){const list=$("reminderList");list.innerHTML="";reminders.forEach((r,i)=>{const row=document.createElement("div");row.className="reminder";const info=document.createElement("div");const title=document.createElement("strong");title.textContent="♧ "+r.title;const time=document.createElement("small");time.textContent=new Date(r.time).toLocaleString();info.append(title,time);const del=document.createElement("button");del.className="del";del.textContent="Delete";del.onclick=()=>{reminders.splice(i,1);saveReminders();renderReminders()};row.append(info,del);list.append(row)});if(!reminders.length)list.innerHTML='<p class="muted">No reminders yet.</p>'}
+async function enableNotifications(){if(!("Notification"in window)){alert("This browser does not support notifications.");return}const p=await Notification.requestPermission();alert(p==="granted"?"Notifications are enabled while StudySpace is open.":"Notifications were not enabled. You can still see
