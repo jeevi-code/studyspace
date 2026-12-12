@@ -15,7 +15,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 .scenery:after{content:"";position:absolute;right:5%;bottom:-5px;width:42%;height:95px;background:linear-gradient(180deg,#171027,#0c0915);clip-path:polygon(0 100%,0 55%,8% 55%,8% 25%,14% 25%,14% 10%,18% 10%,18% 25%,25% 25%,25% 45%,34% 45%,34% 18%,39% 18%,39% 0,43% 0,43% 18%,50% 18%,50% 50%,59% 50%,59% 30%,66% 30%,66% 8%,70% 8%,70% 30%,80% 30%,80% 55%,100% 55%,100% 100%);opacity:.9}
 .sceneryh2{font-size:clamp(22px,4vw,30px);margin:4px 0 8px;position:relative;z-index:1}.scenery p{color:var(--muted);font:14px system-ui;margin:0;position:relative;z-index:1;max-width:60%}.crescent{position:absolute;right:17%;top:17px;font-size:66px;color:#f2eaff;text-shadow:0 0 24px #c9b4ff;z-index:1}.flowerline{position:absolute;left:20px;bottom:12px;color:#e8dcff;font-size:20px;letter-spacing:12px;opacity:.8;z-index:2}.bookmark{position:absolute;right:25px;bottom:12px;font-size:28px;z-index:3}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:linear-gradient(145deg,var(--panel),rgba(20,14,36,.94));border:1px solid var(--line);border-radius:21px;padding:19px;box-shadow:0 12px 35px #0005, inset 0 1px #ffffff0b;backdrop-filter:blur(8px);min-width:0}.panel h3{margin:0 0 14px;font-size:18px;font-weight:600}.accent{color:var(--purple)}
-.timer{text-align:center}.modes{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}.mode{border:1px solid var(--line);background:#ffffff09;color:var(--muted);border-radius:30px;padding:8px 12px;font:12px system-ui}.mode.active{background:var(--purple);color:#1a1129;border-color:var(--purple);font-weight:700}.clock{font:700 clamp(54px,10vw,74px) system-ui;letter-spacing:2px;margin:15px 0;color:var(--lav);text-shadow:0 0 22px #b69af544;font-variant-numeric:tabular-nums}.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.primary{border:0;border-radius:12px;background:linear-gradient(120deg,#e4d9ff,#a98bf0);color:#1b1230;font:700 14px system-ui;padding:11px 19px;box-shadow:0 5px 18px #9d7be633}.secondary{border:1px solid var(--line);background:#ffffff0a;color:var(--white);border-radius:12px;padding:10px 16px;font:14pxsystem-ui}.progress{height:7px;background:#ffffff18;border-radius:20px;max-width:380px;margin:17px auto 0;overflow:hidden}.progress div{height:100%;width:0;background:linear-gradient(90deg,#8564ce,#e5dcff);transition:width .2s}.hint{font:12px/1.5 system-ui;color:var(--muted);margin:12px 0 0}
+.timer{text-align:center}.modes{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}.mode{border:1px solid var(--line);background:#ffffff09;color:var(--muted);border-radius:30px;padding:8px 12px;font:12px system-ui}.mode.active{background:var(--purple);color:#1a1129;border-color:var(--purple);font-weight:700}.clock{font:700 clamp(54px,10vw,74px) system-ui;letter-spacing:2px;margin:15px 0;color:var(--lav);text-shadow:0 0 22px #b69af544;font-variant-numeric:tabular-nums}.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.primary{border:0;border-radius:12px;background:linear-gradient(120deg,#e4d9ff,#a98bf0);color:#1b1230;font:700 14px system-ui;padding:11px 19px;box-shadow:0 5px 18px #9d7be633}.secondary{border:1px solid var(--line);background:#ffffff0a;color:var(--white);border-radius:12px;padding:10px 16px;font:14px system-ui}.progress{height:7px;background:#ffffff18;border-radius:20px;max-width:380px;margin:17px auto 0;overflow:hidden}.progress div{height:100%;width:0;background:linear-gradient(90deg,#8564ce,#e5dcff);transition:width .2s}.hint{font:12px/1.5 system-ui;color:var(--muted);margin:12px 0 0}
 .formrow{display:flex;gap:8px;margin-bottom:12px}.field{min-width:0;flex:1;width:100%;background:#100b20;color:var(--white);border:1px solid var(--line);border-radius:11px;padding:10px 11px;font:13px system-ui;outline:none}.field:focus{border-color:var(--purple)}input::placeholder{color:#a69bb8}.add{background:var(--purple);color:#1b1230;border:0;border-radius:11px;padding:0 15px;font:700 13px system-ui}
 .stack{display:grid;gap:8px}.entry{display:flex;align-items:center;gap:9px;background:#ffffff09;border:1px solid #ffffff12;border-radius:12px;padding:10px;font:13px system-ui}.entry .entrytext{flex:1;min-width:0;overflow-wrap:anywhere}.entry.done .entrytext{text-decoration:line-through;color:#a69bb8}.entry input[type=checkbox]{accent-color:var(--purple);width:17px;height:17px}.remove{border:0;background:none;color:var(--lav);font-size:20px;padding:0 5px}.empty{color:var(--muted);font:13px system-ui;text-align:center;padding:12px 4px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chip{display:flex;align-items:center;gap:7px;border:1px solid #b69af555;background:#b69af51b;color:var(--lav);border-radius:30px;padding:7px 10px;font:13px system-ui}
@@ -24,50 +24,105 @@ footer{text-align:center;color:#a99dbb;font:12px system-ui;margin-top:20px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.scenery{min-height:190px}.crescent{right:10%;font-size:56px}.scenery p{max-width:68%}}@media(max-width:430px){.wrap{width:94%;padding-top:17px}.panel{padding:15px}.scenery{padding:19px}.scenery p{max-width:75%}.reminder-date,.reminder-time{max-width:none}}
 </style>
 </head>
-<body>
-<main class="wrap"><header><div class="brand"><div class="moonlogo">☾</div><div><h1>StudySpace</h1><div class="tag">A MOONLIT CORNER FOR YOUR DREAMS</div></div></div><button class="outline" id="changeName" type="button">Change name</button></header>
+<body><main class="wrap">
+<header><div class="brand"><div class="moonlogo">☾</div><div><h1>StudySpace</h1><div class="tag">A MOONLIT CORNER FOR YOUR DREAMS</div></div></div><button class="outline" id="changeName" type="button">Change name</button></header>
 <section class="scenery"><div class="crescent">☾</div><h2 id="welcome">Welcome to your moonlit study garden ✨</h2><p>Let the quiet night, blooming flowers and little steps guide you towards your dreams.</p><div class="flowerline">✿ ❀ ✧ ✿ ❀</div><div class="bookmark">📚</div></section>
 <div class="grid">
 <section class="panel"><h3><span class="accent">◷</span> Focus timer</h3><div class="timer"><div class="modes"><button class="mode active" data-min="25" type="button">Focus · 25</button><button class="mode" data-min="5" type="button">Short break · 5</button><button class="mode" data-min="15" type="button">Long break · 15</button></div><div class="clock" id="clock">25:00</div><div class="actions"><button class="primary" id="timerToggle" type="button">Start</button><button class="secondary" id="timerReset" type="button">Reset</button></div><div class="progress"><div id="timerBar"></div></div><p class="hint" id="timerHint">A calm mind can do wonderful things.</p></div></section>
-<section class="panel"><h3><span class="accent">♫</span> Gentle study sounds</h3><p class="hint" style="margin-top:-5px;margin-bottom:14px">Soft ambient tones for your peaceful study time.</p><div class="musicrow"><button class="primary" id="musicPlay" type="button">Play music</button><button class="secondary" id="musicStop" type="button">Stop</button><label class="hint">Volume <input id="volume" type="range" min="0" max="100" value="22"></label></div><p class="hint" id="musicHint">Tap Play music to begin.</p></section>
+<section class="panel"><h3><span class="accent">♫</span> Gentle study sounds</h3><p class="hint" style="margin-top:-5px;margin-bottom:14px">Soft ambient tones for your peaceful study time.</p><div class="musicrow"><button class="primary" id="musicPlay" type="button">Play music</button><button class="secondary" id="musicStop" type="button">Stop</button><label class="hint">Volume <input id="volume" type="range" min="0" max="100" value="55"></label></div><p class="hint" id="musicHint">Tap Play music to begin.</p></section>
 <section class="panel"><h3><span class="accent">✿</span> My tasks</h3><form class="formrow" id="taskForm"><input class="field" id="taskInput" maxlength="100" placeholder="Add a task..." required><button class="add" type="submit">Add</button></form><div class="stack" id="tasks"></div></section>
-<section class="panel"><h3><span class="accent">▤</span> My subjects</h3><form class="formrow" id="subjectForm"><input class="field" id="subjectInput" maxlength="45" placeholder="Add a subject..." required><button class="add"type="submit">Add</button></form><div class="chips" id="subjects"></div></section>
+<section class="panel"><h3><span class="accent">▤</span> My subjects</h3><form class="formrow" id="subjectForm"><input class="field" id="subjectInput" maxlength="45" placeholder="Add a subject..." required><button class="add" type="submit">Add</button></form><div class="chips" id="subjects"></div></section>
 <section class="panel" style="grid-column:1/-1"><h3><span class="accent">♧</span> Study reminders</h3><p class="hint" style="margin-top:-5px;margin-bottom:12px">Set a date and time so you remember what matters.</p><form class="formrow" id="reminderForm"><input class="field" id="reminderText" placeholder="Reminder title..." maxlength="90" required><input class="field reminder-date" id="reminderDate" type="date" required><input class="field reminder-time" id="reminderTime" type="time" required><button class="add" type="submit">Set</button></form><div class="stack" id="reminders"></div><p class="hint">Reminders are checked while this page is open. Keep StudySpace open for alerts.</p></section>
-</div><footer>Under the same moon, every small step blooms. ✧</footer>
-</main>
+</div><footer>Under the same moon, every small step blooms. ✧</footer></main>
 <script>
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-const read=(key,fallback)=>{try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}};const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}};
+const read=(key,fallback)=>{try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}};
+const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}};
 let studentName="";try{studentName=localStorage.getItem("studyspace_student_name")||""}catch(e){}
 function changeName(){const v=window.prompt("What should StudySpace call you?",studentName);if(v!==null&&v.trim()){studentName=v.trim().slice(0,35);try{localStorage.setItem("studyspace_student_name",studentName)}catch(e){}$("welcome").textContent="Welcome back, "+studentName+" ✨"}}
 $("changeName").addEventListener("click",changeName);
 $("welcome").textContent=studentName?"Welcome back, "+studentName+" ✨":"Welcome to your moonlit study garden ✨";
 
 let tasks=read("studyspace_tasks",[]);if(!Array.isArray(tasks))tasks=[];tasks=tasks.map(t=>typeof t==="string"?{text:t,done:false}:t).filter(t=>t&&typeof t.text==="string");
-function renderTasks(){const box=$("tasks");box.replaceChildren();if(!tasks.length){const e=document.createElement("div");e.className="empty";e.textContent="Your study list is waiting to bloom.";box.append(e);return}tasks.forEach((t,i)=>{const row=document.createElement("div");row.className="entry"+(t.done?" done":"");const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!t.done;cb.addEventListener("change",()=>{tasks[i].done=cb.checked;save("studyspace_tasks",tasks);renderTasks()});const label=document.createElement("span");label.className="entrytext";label.textContent=t.text;const del=document.createElement("button");del.type="button";del.className="remove";del.textContent="×";del.setAttribute("aria-label","Delete task");del.addEventListener("click",()=>{tasks.splice(i,1);save("studyspace_tasks",tasks);renderTasks()});row.append(cb,label,del);box.append(row)})}
-$("taskForm").addEventListener("submit",e=>{e.preventDefault();const v=$("taskInput").value.trim();if(!v)return;tasks.push({text:v,done:false});save("studyspace_tasks",tasks);$("taskInput").value="";renderTasks()});renderTasks();let subjects=read("studyspace_subjects",[]);if(!Array.isArray(subjects))subjects=[];subjects=subjects.filter(s=>typeof s==="string");
+function renderTasks(){const box=$("tasks");box.replaceChildren();if(!tasks.length){const e=document.createElement("div");e.className="empty";e.textContent="Your study list is waiting to bloom.";box.append(e);return}tasks.forEach((t,i)=>{const row=document.createElement("div");row.className="entry"+(t.done?" done":"");const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!t.done;cb.addEventListener("change",()=>{tasks[i].done=cb.checked;save("studyspace_tasks",tasks);renderTasks()});const label=document.createElement("span");label.className="entrytext";label.textContent=t.text;constdel=document.createElement("button");del.type="button";del.className="remove";del.textContent="×";del.setAttribute("aria-label","Delete task");del.addEventListener("click",()=>{tasks.splice(i,1);save("studyspace_tasks",tasks);renderTasks()});row.append(cb,label,del);box.append(row)})}
+$("taskForm").addEventListener("submit",e=>{e.preventDefault();const v=$("taskInput").value.trim();if(!v)return;tasks.push({text:v,done:false});save("studyspace_tasks",tasks);$("taskInput").value="";renderTasks()});renderTasks();
+
+let subjects=read("studyspace_subjects",[]);if(!Array.isArray(subjects))subjects=[];subjects=subjects.filter(s=>typeof s==="string");
 function renderSubjects(){const box=$("subjects");box.replaceChildren();if(!subjects.length){const e=document.createElement("div");e.className="empty";e.textContent="Your subjects will appear here.";box.append(e);return}subjects.forEach((s,i)=>{const chip=document.createElement("div");chip.className="chip";const label=document.createElement("span");label.textContent=s;const del=document.createElement("button");del.type="button";del.className="remove";del.textContent="×";del.setAttribute("aria-label","Remove subject");del.addEventListener("click",()=>{subjects.splice(i,1);save("studyspace_subjects",subjects);renderSubjects()});chip.append(label,del);box.append(chip)})}
-$("subjectForm").addEventListener("submit",e=>{e.preventDefault();const v=$("subjectInput").value.trim();if(!v)return;if(!subjects.some(s=>s.toLowerCase()===v.toLowerCase()))subjects.push(v);save("studyspace_subjects",subjects);$("subjectInput").value="";renderSubjects()});renderSubjects();
-let minutes=25,remaining=1500,timer=null,endAt=0;
+$("subjectForm").addEventListener("submit",e=>{e.preventDefault();const v=$("subjectInput").value.trim();if(!v)return;if(!subjects.some(s=>s.toLowerCase()===v.toLowerCase()))subjects.push(v);save("studyspace_subjects",subjects);$("subjectInput").value="";renderSubjects()});renderSubjects();let minutes=25,remaining=1500,timer=null,endAt=0;
 function drawTimer(){$("clock").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");$("timerBar").style.width=((1-remaining/(minutes*60))*100)+"%"}
 function pauseTimer(){if(timer!==null){clearInterval(timer);timer=null}$("timerToggle").textContent="Start"}
 function timerTick(){remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));drawTimer();if(remaining===0){pauseTimer();$("timerHint").textContent="Your session is complete. Enjoy a little break! ✨"}}
 $("timerToggle").addEventListener("click",()=>{if(timer!==null){pauseTimer();$("timerHint").textContent="Timer paused.";return}if(remaining<=0)remaining=minutes*60;endAt=Date.now()+remaining*1000;$("timerToggle").textContent="Pause";$("timerHint").textContent="Keep going, one moment at a time.";timer=setInterval(timerTick,250);timerTick()});
 $("timerReset").addEventListener("click",()=>{pauseTimer();remaining=minutes*60;drawTimer();$("timerHint").textContent="Timer reset. Ready when you are."});
 document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{pauseTimer();document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));b.classList.add("active");minutes=Number(b.dataset.min);remaining=minutes*60;drawTimer();$("timerHint").textContent="New session selected."}));drawTimer();
-
 let reminders=read("studyspace_reminders",[]);if(!Array.isArray(reminders))reminders=[];let alerted=new Set();
 function renderReminders(){const box=$("reminders");box.replaceChildren();if(!reminders.length){const e=document.createElement("div");e.className="empty";e.textContent="No reminders yet. Add one above.";box.append(e);return}reminders.forEach((r,i)=>{const row=document.createElement("div");row.className="entry";const label=document.createElement("span");label.className="entrytext";label.textContent=r.text+" — "+r.date+" at "+r.time+(r.done?" (alerted)":"");const del=document.createElement("button");del.type="button";del.className="remove";del.textContent="×";del.setAttribute("aria-label","Delete reminder");del.addEventListener("click",()=>{reminders.splice(i,1);save("studyspace_reminders",reminders);renderReminders()});row.append(label,del);box.append(row)})}
 $("reminderForm").addEventListener("submit",e=>{e.preventDefault();const text=$("reminderText").value.trim(),date=$("reminderDate").value,time=$("reminderTime").value;if(!text||!date||!time)return;reminders.push({text,date,time,done:false});save("studyspace_reminders",reminders);$("reminderText").value="";renderReminders()});
-function checkReminders(){const now=Date.now();letchanged=false;reminders.forEach((r,i)=>{const when=new Date(r.date+"T"+r.time).getTime();if(!r.done&&Number.isFinite(when)&&when<=now&&!alerted.has(i)){alerted.add(i);r.done=true;changed=true;window.alert("StudySpace reminder: "+r.text)}});if(changed){save("studyspace_reminders",reminders);renderReminders()}}
+function checkReminders(){const now=Date.now();let changed=false;reminders.forEach((r,i)=>{const when=new Date(r.date+"T"+r.time).getTime();if(!r.done&&Number.isFinite(when)&&when<=now&&!alerted.has(i)){alerted.add(i);r.done=true;changed=true;window.alert("StudySpace reminder: "+r.text)}});if(changed){save("studyspace_reminders",reminders);renderReminders()}}
 renderReminders();checkReminders();setInterval(checkReminders,15000);
 
-let audio=null,gain=null,oscillators=[];
-function stopMusic(){oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];if(gain){try{gain.disconnect()}catch(e){}gain=null}$("musicPlay").textContent="Play music";$("musicHint").textContent="Music stopped."}
-async function playMusic(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$("musicHint").textContent="This browser does not support audio.";return}try{if(!audio)audio=new AC();if(audio.state==="suspended")await audio.resume();stopMusic();gain=audio.createGain();gain.gain.value=Number($("volume").value)/100*.09;gain.connect(audio.destination);[261.63,329.63,392].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.value=f;g.gain.value=[.32,.2,.14][i];o.connect(g);g.connect(gain);o.start();oscillators.push(o)});$("musicPlay").textContent="Playing…";$("musicHint").textContent="Soft ambient tones are playing."}catch(e){$("musicHint").textContent="Could not start audio. Tap Play music again."}}
-$("musicPlay").addEventListener("click",playMusic);$("musicStop").addEventListener("click",stopMusic);$("volume").addEventListener("input",()=>{if(gain)gain.gain.value=Number($("volume").value)/100*.09});
+let audio=null,gain=null,oscillators=[],melodyGain=null,melodyOsc=null,musicTimer=null,melodyStep=0;
+const melodyNotes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46];
+function updateMusicVolume(){if(gain)gain.gain.setTargetAtTime(Number($("volume").value)/100*.72,audio.currentTime,.08)}
+function stopMusic(){
+  if(musicTimer){clearInterval(musicTimer);musicTimer=null}
+  oscillators.forEach(o=>{try{o.stop()}catch(e){}});
+  oscillators=[];
+  if(melodyOsc){try{melodyOsc.stop()}catch(e){}melodyOsc=null}
+  if(gain){try{gain.disconnect()}catch(e){}gain=null}
+  melodyGain=null;melodyStep=0;
+  $("musicPlay").textContent="Play music";
+  $("musicHint").textContent="Music stopped.";
+}
+async function playMusic(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){$("musicHint").textContent="This browser does not support audio. Try opening the site in Chrome.";return}
+  try{
+    if(!audio)audio=new AC();
+    if(audio.state==="suspended")await audio.resume();
+    stopMusic();
+    gain=audio.createGain();
+    gain.gain.value=Number($("volume").value)/100*.72;
+    gain.connect(audio.destination);
+
+    // Gentle warm background chord.
+    [196.00,261.63].forEach((f,i)=>{
+      const o=audio.createOscillator(),g=audio.createGain();
+      o.type="sine";o.frequency.value=f;g.gain.value=i===0?.075:.055;
+      o.connect(g);g.connect(gain);o.start();oscillators.push(o);
+    });
+// A soft repeating melody, rather than one continuous unchanging tone.
+    melodyOsc=audio.createOscillator();
+    melodyGain=audio.createGain();
+    melodyOsc.type="sine";
+    melodyGain.gain.value=0;
+    melodyOsc.connect(melodyGain);melodyGain.connect(gain);
+    melodyOsc.start();
+
+    const playNextNote=()=>{
+      if(!audio||!melodyOsc||!melodyGain)return;
+      const now=audio.currentTime;
+      melodyOsc.frequency.setTargetAtTime(melodyNotes[melodyStep%melodyNotes.length],now,.025);
+      melodyGain.gain.cancelScheduledValues(now);
+      melodyGain.gain.setValueAtTime(Math.max(0,melodyGain.gain.value),now);
+      melodyGain.gain.linearRampToValueAtTime(.19,now+.09);
+      melodyGain.gain.setTargetAtTime(.105,now+.28,.12);
+      melodyStep++;
+    };
+    playNextNote();
+    musicTimer=setInterval(playNextNote,620);
+    $("musicPlay").textContent="Playing…";
+    $("musicHint").textContent="A gentle study melody is playing. Keep this page open.";
+  }catch(e){
+    $("musicHint").textContent="Could not start audio. Check your phone's media volume, then tap Play music again.";
+  }
+}
+$("musicPlay").addEventListener("click",playMusic);
+$("musicStop").addEventListener("click",stopMusic);
+$("volume").addEventListener("input",updateMusicVolume);
 })();
 </script>
 </body>
